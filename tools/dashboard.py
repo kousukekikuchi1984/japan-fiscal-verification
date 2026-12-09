@@ -11,6 +11,7 @@ from sources import ROOT
 
 REPO = "https://github.com/kousukekikuchi1984/japan-fiscal-verification"
 BLOB = REPO + "/blob/main"
+PAGES = "https://kousukekikuchi1984.github.io/japan-fiscal-verification/"
 BEGIN = "<!-- dashboard-summary:start -->"
 END = "<!-- dashboard-summary:end -->"
 TITLES = {
@@ -292,26 +293,25 @@ def render_markdown(year, snapshot, rows, evidence, observatory):
 
 
 def render_readme(rows, evidence):
-    dashboard = "docs/dashboard.md"
     lines = [
         "## 制度検証ダッシュボード", "",
-        f"[![給与を1円増やしたときの部分手取りの段差。クリックするとダッシュボードを開きます。](docs/dashboard-preview.svg)]({dashboard})",
-        "", f"[ダッシュボードを開く]({dashboard})", "",
+        f"[![給与を1円増やしたときの部分手取りの段差。タップすると操作版を開きます。](docs/dashboard-preview.svg)]({PAGES})",
+        "", f"[操作版を開く]({PAGES}) · [GitHubで読む](docs/dashboard.md)", "",
         "| 主張 | 検証結果 | 根拠 |", "|---|---|---|",
     ]
     for row in sorted(rows, key=anchor):
         label = row["property_id"] + " " + TITLES[row["property_id"]]
         result = f"給与 {row['before']['gross']:,} → {jp_yen(row['after']['gross'])}、部分手取り −{jp_yen(row['drop'])}"
         model = source_line("Fiscal.lean", "theorem " + row["artifact"].split(".")[-1] + " ")
-        lines.append(f"| [{label}]({dashboard}#{anchor(row)}) | {result} | "
+        lines.append(f"| [{label}]({PAGES}#{anchor(row)}) | {result} | "
                      f"[Lean反例]({model}) · [JSON](findings/static.json) |")
     for row in evidence:
         property_id = row["property_id"]
         result = "Leanで証明済み" if row["engine"] == "Lean" else f"Veilで到達{row['states']}状態を探索、違反0件"
         json_name = "proof" if row["engine"] == "Lean" else "temporal"
-        lines.append(f"| [{TITLES[property_id]}]({dashboard}#{anchor(row)}) | {result} | [検証JSON](findings/{json_name}.json) |")
-    lines.extend(["", SCOPE + " 住民税・復興特別所得税・給付・最終納付額の丸めは対象外。", "",
-                  f"[P002・P004 限界負担と段差]({dashboard}#p002) · [P001〜P007の検証状態]({dashboard}#検証一覧)",
+        lines.append(f"| [{TITLES[property_id]}]({PAGES}#{anchor(row)}) | {result} | [検証JSON](findings/{json_name}.json) |")
+    lines.extend(["", SCOPE + "住民税・復興特別所得税・給付・最終納付額の丸めは対象外。", "",
+                  f"[P002 限界負担]({PAGES}#p002) · [P004 段差]({PAGES}#p004) · [P001〜P007の検証状態]({PAGES}#properties)",
                   ""])
     return "\n".join(lines)
 
