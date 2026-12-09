@@ -8,12 +8,12 @@
 
 [![給与を1円増やしたときの部分手取りの段差。タップすると操作版を開きます。](docs/dashboard-preview.svg)](https://kousukekikuchi1984.github.io/japan-fiscal-verification/)
 
-[操作版を開く](https://kousukekikuchi1984.github.io/japan-fiscal-verification/) · [GitHubで読む](docs/dashboard.md)
+[操作版を開く](https://kousukekikuchi1984.github.io/japan-fiscal-verification/) · [前提を変えて比較](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#scenarios) · [GitHubで読む](docs/dashboard.md)
 
 | 主張 | 検証結果 | 根拠 |
 |---|---|---|
-| [P001 配偶者個人の単調性](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#p001) | 給与 2,069,836 → 2,069,837円、部分手取り −49円 | [Lean反例](https://github.com/kousukekikuchi1984/japan-fiscal-verification/blob/main/Fiscal.lean#L82) · [JSON](findings/static.json) |
-| [P003 世帯の単調性](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#p003) | 給与 1,690,000 → 1,690,001円、部分手取り −1,999円 | [Lean反例](https://github.com/kousukekikuchi1984/japan-fiscal-verification/blob/main/Fiscal.lean#L62) · [JSON](findings/static.json) |
+| [P001 配偶者個人の単調性](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#p001) | 給与 2,069,836 → 2,069,837円、部分手取り −49円 | [Lean反例](https://github.com/kousukekikuchi1984/japan-fiscal-verification/blob/main/Fiscal.lean#L106) · [JSON](findings/static.json) |
+| [P003 世帯の単調性](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#p003) | 給与 1,690,000 → 1,690,001円、部分手取り −1,999円 | [Lean反例](https://github.com/kousukekikuchi1984/japan-fiscal-verification/blob/main/Fiscal.lean#L90) · [JSON](findings/static.json) |
 | [同じ千円区分内で算出所得税額が等しい](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#tax-rounding) | Leanで証明済み | [検証JSON](findings/proof.json) |
 | [標準報酬の随時改定は7月に反映](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#t001) | Veilで到達8状態を探索、違反0件 | [検証JSON](findings/temporal.json) |
 | [加入対象の雇用と被扶養者認定の排他性](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#t002) | Veilで到達3状態を探索、違反0件 | [検証JSON](findings/temporal.json) |
@@ -39,6 +39,14 @@ python3 tools/validate.py
 Lean 4.35.0、Veilはlakefile.toml記載のコミット、推移依存はlake-manifest.jsonで固定。Lean標準ライブラリの自然数と符号付き整数で計算する。Mathlibの追加依存はない。
 
 `make dashboard` は検証済みのJSONとCSVからダッシュボードとREADMEの要約を生成する。ローカルでは `python3 -m http.server 3000 --bind 127.0.0.1 --directory docs` で配信し、`http://127.0.0.1:3000/` を開く。公開操作版は GitHub Pages で `main` の `/docs` から配信する。
+
+## 前提の比較
+
+[前提を変えて比較](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#scenarios)では、既存の反例と同じ給与の前後を、別の前提で再計算した結果を見られる。世帯では控除を申告する側の給与と対応する標準報酬月額、双方の介護保険第2号区分、配偶者特別控除を申告するかを切り替えられる。配偶者の標準報酬月額は独立に選べる。個人では配偶者の等級と介護保険区分を比較する。
+
+令和8年分と協会けんぽ東京支部を固定し、同じ年の給与天引きに適用した令和7・8年度の料額表を使う。選んだ等級・加入・介護保険区分は期間を通じて一定とし、資格取得・喪失や年齢到達に伴う月中の変化は扱わない。本人の給与と等級の組み合わせは3件、配偶者の等級は境界ごとに3件に限定する。
+
+`make verify` が [Scenarios.lean](Scenarios.lean) を実行し、[比較結果JSON](findings/scenarios.json) を作る。`make dashboard` で比較結果を操作版に反映する。個人の追加探索は元の比較点より後ろ1,000円分、元の水準への回復探索は段差直後から4,100円分。既存の証明済み反例と、前提を変えて計算した結果はそれぞれの前提に対応する。
 
 ## 結果の読み方
 

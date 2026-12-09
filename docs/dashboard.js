@@ -118,3 +118,75 @@ const chartData = JSON.parse(document.getElementById("chart-data").textContent);
 for (const figure of document.querySelectorAll("[data-chart]")) {
   mountChart(figure, chartData[figure.dataset.chart]);
 }
+
+function mountScenarioExplorer(form, data) {
+  const { property, partnerStandard, partnerCare, claimantGross, claimantCare, claim } = form.elements;
+  const claimant = form.querySelector("[data-claimant]");
+  const result = document.getElementById("scenario-result");
+  const values = document.getElementById("scenario-values");
+  const currency = (value) => yen.format(value) + "円";
+  let currentProperty;
+
+  const profiles = new Map(data.P003.map((row) => [row.claimant_gross, row.claimant_standard]));
+  claimantGross.replaceChildren(...Array.from(profiles, ([gross, standard]) =>
+    new Option(currency(gross) + " ／ " + currency(standard), gross)));
+
+  function appendValue(label, value) {
+    const block = document.createElement("div");
+    const heading = document.createElement("dt");
+    const amount = document.createElement("dd");
+    heading.textContent = label;
+    amount.textContent = value;
+    block.append(heading, amount);
+    values.append(block);
+  }
+
+  function update() {
+    const cases = data[property.value];
+    const household = property.value === "P003";
+    if (currentProperty !== property.value) {
+      const grades = new Set(cases.map((row) => row.partner_standard));
+      partnerStandard.replaceChildren(...Array.from(grades, (grade) => new Option(currency(grade), grade)));
+      currentProperty = property.value;
+    }
+    claimant.hidden = !household;
+    claimant.disabled = !household;
+    const comparison = cases.find((row) =>
+      row.partner_standard === Number(partnerStandard.value) &&
+      String(row.partner_care) === partnerCare.value &&
+      (!household || (row.claimant_gross === Number(claimantGross.value) &&
+        String(row.claimant_care) === claimantCare.value && String(row.spouse_claim) === claim.value)));
+
+    const drop = comparison.change < 0;
+    result.textContent = "配偶者給与 " + yen.format(comparison.gross_before) + " → " +
+      currency(comparison.gross_after) + "。部分手取り " + signed.format(comparison.change) + "円。";
+    result.classList.toggle("has-drop", drop);
+
+    values.replaceChildren();
+    appendValue("部分手取りの前後", yen.format(comparison.before) + " → " + currency(comparison.after));
+    appendValue("配偶者が給与から支払う年間保険料", currency(comparison.partner_premium));
+    if (household) {
+      appendValue("本人が給与から支払う年間保険料", currency(comparison.claimant_premium));
+      appendValue("配偶者特別控除の前後",
+        yen.format(comparison.allowance_before) + " → " + currency(comparison.allowance_after));
+    }
+    if (drop) {
+      appendValue("元の水準に回復する配偶者給与", comparison.recovery_gross === null
+        ? "増収後 +" + currency(data.recovery_limit) + "までに未確認"
+        : currency(comparison.recovery_gross));
+    } else if (!household) {
+      appendValue("比較点から1,000円以内の最初の減少", comparison.nearby_drop_gross === null
+        ? "範囲内では減少なし"
+        : "配偶者給与 " + currency(comparison.nearby_drop_gross));
+    }
+  }
+
+  form.addEventListener("change", update);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  update();
+  for (const element of [form, result, values]) element.hidden = false;
+}
+
+const scenarioForm = document.getElementById("scenario-controls");
+const scenarioData = JSON.parse(document.getElementById("scenario-data").textContent);
+mountScenarioExplorer(scenarioForm, scenarioData);

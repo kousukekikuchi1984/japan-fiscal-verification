@@ -11,7 +11,7 @@
   "source_references": [
     "ir/tax-rate.json"
   ],
-  "model_sha256": "6a5d8a609d8a41f1e16595c23276fcabdde91624480d45b7e2e4ddff45b78c06",
+  "model_sha256": "d2bf38176e649515ffea9230972b875de4f0c534709e97b9af72b233bc437b23",
   "axioms": [],
   "review_status": "pending"
 }

@@ -13,7 +13,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">∑</span> Japan Fiscal Verification</a>
       <nav aria-label="ページ内メニュー">
-        <a href="#witness-title">反例</a><a href="#properties">検証一覧</a><a href="#evidence">証明・探索</a>
+        <a href="#scenarios">前提比較</a><a href="#witness-title">反例</a><a href="#properties">検証一覧</a><a href="#evidence">証明・探索</a>
       </nav>
       <a class="repo" href="$repo">GitHub ↗</a>
     </div>
@@ -27,6 +27,50 @@
     </section>
 
     <p class="scope"><strong>適用範囲</strong> $scope <a href="$repo#結果の読み方">モデルの前提 ↗</a></p>
+
+    <section class="section" id="scenarios" aria-labelledby="scenario-title">
+      <div class="section-heading"><h2 id="scenario-title">前提を変えて比較</h2><a href="$blob/findings/scenarios.json">Leanの計算結果 ↗</a></div>
+      <div class="witness scenario-panel">
+        <p class="body-copy">令和8年分、協会けんぽ東京支部の給与所得モデル。双方が加入し、選んだ標準報酬月額と介護保険の適用は期間中一定と仮定します。賞与、住民税、復興特別所得税、給付、最終納付額の丸めは対象外です。</p>
+        <form id="scenario-controls" aria-label="比較条件" hidden>
+          <fieldset class="scenario-fields">
+            <legend>比較する境界と配偶者の前提</legend>
+            <label>評価対象
+              <select name="property">
+                <option value="P003">P003 世帯の部分手取り</option>
+                <option value="P001">P001 配偶者個人の部分手取り</option>
+              </select>
+            </label>
+            <label>配偶者の標準報酬月額<select name="partnerStandard"></select></label>
+            <label>配偶者の介護保険
+              <select name="partnerCare">
+                <option value="false">第2号の対象外（40歳未満）</option>
+                <option value="true">第2号の対象（40〜64歳）</option>
+              </select>
+            </label>
+          </fieldset>
+          <fieldset class="scenario-fields" data-claimant>
+            <legend>控除を申告する側の前提</legend>
+            <label>本人の年収と標準報酬月額<select name="claimantGross"></select></label>
+            <label>本人の介護保険
+              <select name="claimantCare">
+                <option value="false">第2号の対象外（40歳未満）</option>
+                <option value="true">第2号の対象（40〜64歳）</option>
+              </select>
+            </label>
+            <label>本人の配偶者特別控除
+              <select name="claim">
+                <option value="true">申告する</option>
+                <option value="false">申告しない</option>
+              </select>
+            </label>
+          </fieldset>
+        </form>
+        <p class="body-copy scenario-result" id="scenario-result" aria-live="polite" hidden></p>
+        <dl class="scenario-values" id="scenario-values" hidden></dl>
+        <noscript><p class="body-copy">比較条件を切り替えるにはJavaScriptを有効にしてください。</p></noscript>
+      </div>
+    </section>
 
     <section aria-labelledby="witness-title">
       <div class="section-heading">
@@ -63,5 +107,6 @@
     <div><a href="$blob/docs/methodology.md">判定方法 ↗</a><a href="$blob/sources/catalog.json">出典台帳 ↗</a><a href="$repo">README ↗</a></div>
   </footer>
   <script type="application/json" id="chart-data">$chart_data</script>
+  <script type="application/json" id="scenario-data">$scenario_data</script>
 </body>
 </html>

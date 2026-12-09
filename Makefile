@@ -10,6 +10,8 @@ verify:
 	mv findings/curve.tmp findings/curve.csv
 	python3 tools/report.py
 	python3 tools/observatory.py
+	lake env lean --run Scenarios.lean > findings/scenarios.tmp
+	mv findings/scenarios.tmp findings/scenarios.json
 model-check:
 	lake build Veil
 	python3 tools/temporal.py

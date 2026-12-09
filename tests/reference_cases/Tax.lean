@@ -14,3 +14,23 @@ example : premiumAt 142000 991 0 = 7036 + 12993 := by decide
 example : premiumAt 142000 985 0 = 6993 + 12993 := by decide
 example : premiumAt 142000 985 23 = 6993 + 163 + 12993 := by decide
 example : employeePremium 0 = none := by decide
+
+-- NTA 1191/1195 taxpayer-income boundaries and special allowance rows.
+example : [9000000,9000001,9500000,9500001,10000000,10000001].map
+    (fun income => spouseAllowanceFor income 950001) =
+    [360000,240000,240000,120000,120000,0] := by decide
+example : spouseAllowanceFor 9500001 620000 = 130000 := by decide
+example : spouseAllowanceFor 9000000 1330001 = 0 := by decide
+
+-- Tokyo table grade 11(8), with Category II long-term-care contributions.
+example : premiumAt 142000 1150 0 = 8165 + 12993 := by decide
+example : premiumAt 142000 1147 23 = 8144 + 163 + 12993 := by decide
+example : annualPaidFor 142000 true > annualPaid 142000 := by decide
+
+-- Compare the same P003 pair under two taxpayer salaries and a waived claim.
+example : householdPartialAt 3600000 1690001 (annualPaid 300000) (annualPaid 142000) true -
+    householdPartialAt 3600000 1690000 (annualPaid 300000) (annualPaid 142000) true = -999 := by decide
+example : householdPartialAt 2400000 1690001 (annualPaid 200000) (annualPaid 142000) true -
+    householdPartialAt 2400000 1690000 (annualPaid 200000) (annualPaid 142000) true = 1 := by decide
+example : householdPartialAt 6000000 1690001 (annualPaid 500000) (annualPaid 142000) false -
+    householdPartialAt 6000000 1690000 (annualPaid 500000) (annualPaid 142000) false = 1 := by decide

@@ -4,6 +4,8 @@
 
 東京都・協会けんぽ東京支部、夫婦35歳、本人給与600万円。算出所得税段階の部分手取り。
 
+[前提を変えて比較する](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#scenarios) · [比較結果JSON](../findings/scenarios.json)
+
 ![各反例の前後と回復に向かう部分手取りの変化](dashboard-preview.svg)
 
 単調性の反例 **2件** · 給与の観測点 **4,206点** · Veilの有限探索 **2モデル**
@@ -23,7 +25,7 @@
 
 部分手取りの減少 **1,999円**。回復する給与は **1,692,000円**。
 
-[Fiscal.spouseStep](https://github.com/kousukekikuchi1984/japan-fiscal-verification/blob/main/Fiscal.lean#L62) · [反例JSON](../findings/static.json) · [出典台帳](../sources/catalog.json)
+[Fiscal.spouseStep](https://github.com/kousukekikuchi1984/japan-fiscal-verification/blob/main/Fiscal.lean#L90) · [反例JSON](../findings/static.json) · [出典台帳](../sources/catalog.json)
 
 <details>
 <summary>前提条件と出典</summary>
@@ -49,7 +51,7 @@
 
 部分手取りの減少 **49円**。回復する給与は **2,069,886円**。
 
-[Fiscal.individualStep](https://github.com/kousukekikuchi1984/japan-fiscal-verification/blob/main/Fiscal.lean#L82) · [反例JSON](../findings/static.json) · [出典台帳](../sources/catalog.json)
+[Fiscal.individualStep](https://github.com/kousukekikuchi1984/japan-fiscal-verification/blob/main/Fiscal.lean#L106) · [反例JSON](../findings/static.json) · [出典台帳](../sources/catalog.json)
 
 <details>
 <summary>前提条件と出典</summary>
@@ -103,7 +105,7 @@
 
 算出所得税額が等しい。依存公理 0 件。
 
-[Fiscal.withinThousand](https://github.com/kousukekikuchi1984/japan-fiscal-verification/blob/main/Fiscal.lean#L33) · [証明JSON](../findings/proof.json)
+[Fiscal.withinThousand](https://github.com/kousukekikuchi1984/japan-fiscal-verification/blob/main/Fiscal.lean#L47) · [証明JSON](../findings/proof.json)
 
 - 非負整数の二つの課税標準の千円未満切捨て結果が等しい
 

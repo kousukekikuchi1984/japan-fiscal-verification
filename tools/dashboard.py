@@ -135,6 +135,14 @@ def render_evidence(row):
 
 
 def render_index(year, snapshot, rows, evidence, observatory, chart_data):
+    scenarios = load("findings/scenarios.json")
+    for row in rows:
+        # Lean emits the original premises first for each property.
+        baseline = scenarios[row["property_id"]][0]
+        if (baseline["gross_before"], baseline["before"], baseline["after"], baseline["recovery_gross"]) != (
+            row["before"]["gross"], row["before"]["partial"], row["after"]["partial"], row["recovery_gross"]
+        ):
+            raise ValueError(f"{row['property_id']}: scenario baseline disagrees with the Lean witness")
     metrics = []
     for href, label, count, unit, description in [
         ("witness-title", "Leanの単調性反例", len(rows), "件", "P001・P003"),
@@ -172,6 +180,7 @@ def render_index(year, snapshot, rows, evidence, observatory, chart_data):
         witnesses="\n".join(map(render_witness, rows)), evidence="".join(map(render_evidence, evidence)),
         properties="\n".join(properties), drops="\n".join(drops),
         chart_data=json.dumps(chart_data, separators=(",", ":")),
+        scenario_data=json.dumps(scenarios, separators=(",", ":")),
     )
 
 
@@ -226,6 +235,7 @@ def render_markdown(year, snapshot, rows, evidence, observatory):
         "# 制度検証ダッシュボード", "",
         f"{year}年分（令和{year - 2018}年分） · 法令参照日 {snapshot}", "",
         SCOPE, "",
+        f"[前提を変えて比較する]({PAGES}#scenarios) · [比較結果JSON](../findings/scenarios.json)", "",
         "![各反例の前後と回復に向かう部分手取りの変化](dashboard-preview.svg)", "",
         f"単調性の反例 **{len(rows)}件** · 給与の観測点 **{observatory['measured_points']:,}点** · "
         f"Veilの有限探索 **{len(evidence) - 1}モデル**", "",
@@ -296,7 +306,7 @@ def render_readme(rows, evidence):
     lines = [
         "## 制度検証ダッシュボード", "",
         f"[![給与を1円増やしたときの部分手取りの段差。タップすると操作版を開きます。](docs/dashboard-preview.svg)]({PAGES})",
-        "", f"[操作版を開く]({PAGES}) · [GitHubで読む](docs/dashboard.md)", "",
+        "", f"[操作版を開く]({PAGES}) · [前提を変えて比較]({PAGES}#scenarios) · [GitHubで読む](docs/dashboard.md)", "",
         "| 主張 | 検証結果 | 根拠 |", "|---|---|---|",
     ]
     for row in sorted(rows, key=anchor):
