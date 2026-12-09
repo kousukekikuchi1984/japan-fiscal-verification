@@ -10,7 +10,6 @@ from string import Template
 from sources import ROOT
 
 REPO = "https://github.com/kousukekikuchi1984/japan-fiscal-verification"
-SITE = "https://kousukekikuchi1984.github.io/japan-fiscal-verification/"
 BLOB = REPO + "/blob/main"
 BEGIN = "<!-- dashboard-summary:start -->"
 END = "<!-- dashboard-summary:end -->"
@@ -220,26 +219,99 @@ def render_preview(year, rows, chart_data):
 """
 
 
+def render_markdown(year, snapshot, rows, evidence, observatory):
+    """A public fallback that GitHub renders with the same stable claim anchors."""
+    parts = [
+        "# 制度検証ダッシュボード", "",
+        f"{year}年分（令和{year - 2018}年分） · 法令参照日 {snapshot}", "",
+        SCOPE, "",
+        "![各反例の前後と回復に向かう部分手取りの変化](dashboard-preview.svg)", "",
+        f"単調性の反例 **{len(rows)}件** · 給与の観測点 **{observatory['measured_points']:,}点** · "
+        f"Veilの有限探索 **{len(evidence) - 1}モデル**", "",
+        "[P001 個人](#p001) · [P003 世帯](#p003) · [P002・P004 限界負担と段差](#p002) · "
+        "[検証一覧](#検証一覧) · [証明と探索](#証明と探索)", "",
+    ]
+    for row in rows:
+        property_id = row["property_id"]
+        before, after = row["before"], row["after"]
+        recovery = row["recovery_gross"]
+        model = source_line("Fiscal.lean", "theorem " + row["artifact"].split(".")[-1] + " ")
+        parts.extend([
+            f"## {property_id}", "",
+            f"**{TITLES[property_id]} · {STATUS[row['status']][0]}**", "",
+            row["cause"] + "。", "",
+            "| 境界の位置 | 配偶者給与 | 部分手取り |", "|---|---:|---:|",
+            f"| 直前 | {jp_yen(before['gross'])} | {jp_yen(before['partial'])} |",
+            f"| 直後 | {jp_yen(after['gross'])} | {jp_yen(after['partial'])} |", "",
+            f"部分手取りの減少 **{jp_yen(row['drop'])}**。回復する給与は "
+            + (f"**{jp_yen(recovery)}**。" if recovery is not None else "観測範囲内で未確認。"),
+            "", f"[{row['artifact']}]({model}) · [反例JSON](../findings/static.json) · "
+            "[出典台帳](../sources/catalog.json)", "",
+            "<details>", "<summary>前提条件と出典</summary>", "",
+            *[f"- {item}" for item in row["assumptions"]],
+            "", " · ".join(f"[{path.rsplit('/', 1)[-1]}](../{path})"
+                            for path in row["source_references"]),
+            "", "</details>", "",
+        ])
+    parts.extend(["## Properties", "", "### 検証命題の状態", "",
+                  "| 命題 | 対象 | 状態 |", "|---|---|---|"])
+    for prop in load("ir/properties.json"):
+        property_id = prop["id"]
+        status = observatory["properties"][property_id]
+        label = f"[{property_id}](#{property_id.lower()})" if status != "UNKNOWN" else property_id
+        parts.append(f"| {label} | {prop['scope']} | {STATUS[status][0]} |")
+    maximum = observatory["observed_maximum_burden"]
+    parts.extend(["", "## P002", "",
+                  "1円の増収に対する限界負担。観測区間での負担増の最大値は "
+                  + f"1円あたり {ratio(maximum['numerator'], maximum['denominator'])}。", "",
+                  "## P004", "",
+                  "給与を1円増やすと部分手取りが下がる観測点。同じ探索区間の隣接点を比較。", "",
+                  "| 配偶者給与 | 評価対象 | 部分手取りの減少 | 負担増 ÷ 1円 |", "|---:|---|---:|---:|"])
+    for drop in observatory["drops"]:
+        burden = ratio(drop["marginal_burden_numerator"], drop["delta_gross"])
+        parts.append(f"| {jp_yen(drop['gross'])} | {QUANTITIES[drop['quantity']]} | "
+                     f"{jp_yen(drop['drop'])} | {burden} |")
+    parts.extend(["", "[全観測データ](../findings/curve.csv) · [観測指標JSON](../findings/observatory.json)",
+                  "", "## 証明と探索", ""])
+    for row in evidence:
+        parts.extend([f"### {row['property_id']}", "",
+                      f"**{TITLES[row['property_id']]} · {STATUS[row['status']][0]}**", ""])
+        if row["engine"] == "Lean":
+            model = source_line("Fiscal.lean", "theorem " + row["artifact"].split(".")[-1] + " ")
+            parts.extend([f"{row['statement']}。依存公理 {len(row['axioms'])} 件。", "",
+                          f"[{row['artifact']}]({model}) · [証明JSON](../findings/proof.json)", ""])
+        else:
+            module = {"T001": "Revision", "T002": "Employment"}[row["property_id"]]
+            model = source_line(row["artifact"], "veil module " + module)
+            parts.extend([f"初期状態から {row['states']} 状態を探索。", "",
+                          f"[{module}]({model}) · [探索JSON](../findings/temporal.json)", ""])
+        parts.extend([*[f"- {assumption}" for assumption in row["assumptions"]], ""])
+    parts.extend(["制度解釈はレビュー待ち。", "",
+                  "[判定方法](methodology.md) · [READMEに戻る](../README.md)", ""])
+    return "\n".join(parts)
+
+
 def render_readme(rows, evidence):
+    dashboard = "docs/dashboard.md"
     lines = [
         "## 制度検証ダッシュボード", "",
-        f"[![給与を1円増やしたときの部分手取りの段差。クリックするとダッシュボードを開きます。](docs/dashboard-preview.svg)]({SITE})",
-        "", f"[ダッシュボードを開く]({SITE})", "",
+        f"[![給与を1円増やしたときの部分手取りの段差。クリックするとダッシュボードを開きます。](docs/dashboard-preview.svg)]({dashboard})",
+        "", f"[ダッシュボードを開く]({dashboard})", "",
         "| 主張 | 検証結果 | 根拠 |", "|---|---|---|",
     ]
     for row in sorted(rows, key=anchor):
         label = row["property_id"] + " " + TITLES[row["property_id"]]
         result = f"給与 {row['before']['gross']:,} → {jp_yen(row['after']['gross'])}、部分手取り −{jp_yen(row['drop'])}"
         model = source_line("Fiscal.lean", "theorem " + row["artifact"].split(".")[-1] + " ")
-        lines.append(f"| [{label}]({SITE}#{anchor(row)}) | {result} | "
+        lines.append(f"| [{label}]({dashboard}#{anchor(row)}) | {result} | "
                      f"[Lean反例]({model}) · [JSON](findings/static.json) |")
     for row in evidence:
         property_id = row["property_id"]
         result = "Leanで証明済み" if row["engine"] == "Lean" else f"Veilで到達{row['states']}状態を探索、違反0件"
         json_name = "proof" if row["engine"] == "Lean" else "temporal"
-        lines.append(f"| [{TITLES[property_id]}]({SITE}#{anchor(row)}) | {result} | [検証JSON](findings/{json_name}.json) |")
+        lines.append(f"| [{TITLES[property_id]}]({dashboard}#{anchor(row)}) | {result} | [検証JSON](findings/{json_name}.json) |")
     lines.extend(["", SCOPE + " 住民税・復興特別所得税・給付・最終納付額の丸めは対象外。", "",
-                  f"[P002・P004 限界負担と段差]({SITE}#p002) · [P001〜P007の検証状態]({SITE}#properties)",
+                  f"[P002・P004 限界負担と段差]({dashboard}#p002) · [P001〜P007の検証状態]({dashboard}#検証一覧)",
                   ""])
     return "\n".join(lines)
 
@@ -265,6 +337,7 @@ def main():
     if count != 1:
         raise ValueError("README must contain exactly one dashboard summary block")
     for path, content in {
+        "docs/dashboard.md": render_markdown(year, snapshot, rows, evidence, observatory),
         "docs/index.html": render_index(year, snapshot, rows, evidence, observatory, chart_data),
         "docs/dashboard-preview.svg": render_preview(year, rows, chart_data),
         "README.md": readme,

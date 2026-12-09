@@ -6,21 +6,21 @@
 
 ## 制度検証ダッシュボード
 
-[![給与を1円増やしたときの部分手取りの段差。クリックするとダッシュボードを開きます。](docs/dashboard-preview.svg)](https://kousukekikuchi1984.github.io/japan-fiscal-verification/)
+[![給与を1円増やしたときの部分手取りの段差。クリックするとダッシュボードを開きます。](docs/dashboard-preview.svg)](docs/dashboard.md)
 
-[ダッシュボードを開く](https://kousukekikuchi1984.github.io/japan-fiscal-verification/)
+[ダッシュボードを開く](docs/dashboard.md)
 
 | 主張 | 検証結果 | 根拠 |
 |---|---|---|
-| [P001 配偶者個人の単調性](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#p001) | 給与 2,069,836 → 2,069,837円、部分手取り −49円 | [Lean反例](https://github.com/kousukekikuchi1984/japan-fiscal-verification/blob/main/Fiscal.lean#L82) · [JSON](findings/static.json) |
-| [P003 世帯の単調性](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#p003) | 給与 1,690,000 → 1,690,001円、部分手取り −1,999円 | [Lean反例](https://github.com/kousukekikuchi1984/japan-fiscal-verification/blob/main/Fiscal.lean#L62) · [JSON](findings/static.json) |
-| [同じ千円区分内で算出所得税額が等しい](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#tax-rounding) | Leanで証明済み | [検証JSON](findings/proof.json) |
-| [標準報酬の随時改定は7月に反映](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#t001) | Veilで到達8状態を探索、違反0件 | [検証JSON](findings/temporal.json) |
-| [加入対象の雇用と被扶養者認定の排他性](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#t002) | Veilで到達3状態を探索、違反0件 | [検証JSON](findings/temporal.json) |
+| [P001 配偶者個人の単調性](docs/dashboard.md#p001) | 給与 2,069,836 → 2,069,837円、部分手取り −49円 | [Lean反例](https://github.com/kousukekikuchi1984/japan-fiscal-verification/blob/main/Fiscal.lean#L82) · [JSON](findings/static.json) |
+| [P003 世帯の単調性](docs/dashboard.md#p003) | 給与 1,690,000 → 1,690,001円、部分手取り −1,999円 | [Lean反例](https://github.com/kousukekikuchi1984/japan-fiscal-verification/blob/main/Fiscal.lean#L62) · [JSON](findings/static.json) |
+| [同じ千円区分内で算出所得税額が等しい](docs/dashboard.md#tax-rounding) | Leanで証明済み | [検証JSON](findings/proof.json) |
+| [標準報酬の随時改定は7月に反映](docs/dashboard.md#t001) | Veilで到達8状態を探索、違反0件 | [検証JSON](findings/temporal.json) |
+| [加入対象の雇用と被扶養者認定の排他性](docs/dashboard.md#t002) | Veilで到達3状態を探索、違反0件 | [検証JSON](findings/temporal.json) |
 
 東京都・協会けんぽ東京支部、夫婦35歳、本人給与600万円。算出所得税段階の部分手取り。 住民税・復興特別所得税・給付・最終納付額の丸めは対象外。
 
-[P002・P004 限界負担と段差](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#p002) · [P001〜P007の検証状態](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#properties)
+[P002・P004 限界負担と段差](docs/dashboard.md#p002) · [P001〜P007の検証状態](docs/dashboard.md#検証一覧)
 
 <!-- dashboard-summary:end -->
 
@@ -38,7 +38,7 @@ python3 tools/validate.py
 
 Lean 4.35.0、Veilはlakefile.toml記載のコミット、推移依存はlake-manifest.jsonで固定。Lean標準ライブラリの自然数と符号付き整数で計算する。Mathlibの追加依存はない。
 
-`make dashboard` は検証済みのJSONとCSVからダッシュボードとREADMEの要約を生成する。ローカルでは `python3 -m http.server 3000 --bind 127.0.0.1 --directory docs` で配信し、`http://127.0.0.1:3000/` を開く。GitHub Pagesは `main` の `/docs` を配信する。
+`make dashboard` は検証済みのJSONとCSVからダッシュボードとREADMEの要約を生成する。ローカルでは `python3 -m http.server 3000 --bind 127.0.0.1 --directory docs` で配信し、`http://127.0.0.1:3000/` を開く。GitHubでは図付きのMarkdown版を閲覧でき、ローカル版では給与水準をスライダーで選択できる。
 
 ## 結果の読み方
 
