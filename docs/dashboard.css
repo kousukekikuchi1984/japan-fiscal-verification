@@ -129,7 +129,7 @@ tbody tr { border-top: 1px solid var(--line); }
 .scenario-fields { min-width: 0; border: 0; padding: .3rem 0 .75rem; margin: 0; }
 .scenario-fields legend { padding: 0; font-size: .85rem; font-weight: 700; }
 .scenario-fields label { display: grid; gap: .25rem; font-size: .79rem; color: var(--muted); }
-.scenario-fields select {
+.scenario-fields select, .scenario-fields input {
   width: 100%;
   min-width: 0;
   font: inherit;
@@ -141,7 +141,8 @@ tbody tr { border-top: 1px solid var(--line); }
   padding: .38rem .45rem;
   min-height: 44px;
 }
-.scenario-fields select:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.scenario-fields :is(select, input):focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.scenario-fields .salary-range { color: var(--muted); font-size: .76rem; }
 .scenario-result { background: var(--soft-teal); color: var(--teal); border-radius: 6px; padding: .65rem .8rem; max-width: none; font-weight: 650; }
 .scenario-result.has-drop { background: var(--soft-rust); color: var(--rust); }
 .scenario-values { margin-top: .7rem; font-variant-numeric: tabular-nums; }

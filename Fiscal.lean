@@ -76,13 +76,35 @@ private def partialAfter (gross paid spouseDeduction : Nat) : Int :=
 
 def individualPartial (gross paid : Nat) : Int := partialAfter gross paid 0
 
+/-- One resident child with no income, considered for the claimant's income tax
+at year end. Other conditions of a dependent relative are assumed to hold. -/
+inductive ChildCase where
+  | none
+  | under16
+  | age16to18
+  | age19to22
+  deriving DecidableEq
+
+/-- Income Tax Act Articles 2(1)(34-2, 34-3), 84 and 85. -/
+def childAllowance : ChildCase → Nat
+  | .none | .under16 => 0
+  | .age16to18 => 380000
+  | .age19to22 => 630000
+
+def claimantPartial (gross paid spouseDeduction : Nat) (child : ChildCase) : Int :=
+  partialAfter gross paid (spouseDeduction + childAllowance child)
+
 /-- Claimant's salary and both paid deductible premiums are explicit inputs.
 Only the designated claimant can apply the spouse allowance in this scenario. -/
-def householdPartialAt (claimantGross partnerGross claimantPremium partnerPremium : Nat)
-    (claimAllowance : Bool) : Int :=
+def householdPartialWithChild (claimantGross partnerGross claimantPremium partnerPremium : Nat)
+    (claimAllowance : Bool) (child : ChildCase) : Int :=
   let allowance := if claimAllowance then
     spouseAllowanceFor (salaryIncome claimantGross) (salaryIncome partnerGross) else 0
-  partialAfter claimantGross claimantPremium allowance + individualPartial partnerGross partnerPremium
+  claimantPartial claimantGross claimantPremium allowance child + individualPartial partnerGross partnerPremium
+
+def householdPartialAt (claimantGross partnerGross claimantPremium partnerPremium : Nat)
+    (claimAllowance : Bool) : Int :=
+  householdPartialWithChild claimantGross partnerGross claimantPremium partnerPremium claimAllowance .none
 
 def householdPartial (partnerGross claimantPremium partnerPremium : Nat) : Int :=
   householdPartialAt 6000000 partnerGross claimantPremium partnerPremium true

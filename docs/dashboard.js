@@ -119,13 +119,37 @@ for (const figure of document.querySelectorAll("[data-chart]")) {
   mountChart(figure, chartData[figure.dataset.chart]);
 }
 
+// The Lean-generated table records every gross salary at which a value changes.
+function stepValue(points, gross) {
+  let low = 0;
+  let high = points.length;
+  while (high - low > 1) {
+    const middle = Math.floor((low + high) / 2);
+    if (points[middle][0] <= gross) low = middle;
+    else high = middle;
+  }
+  return points[low][1];
+}
+
+function firstSalary(start, count, predicate) {
+  for (let gross = start; gross < start + count; gross++) {
+    if (predicate(gross)) return gross;
+  }
+  return null;
+}
+
 function mountScenarioExplorer(form, data) {
-  const { property, partnerStandard, partnerCare, claimantGross, claimantCare, claim } = form.elements;
+  const { property, partnerGross, partnerStandard, partnerCare, claimantGross, claimantCare, claim, child } = form.elements;
   const claimant = form.querySelector("[data-claimant]");
   const result = document.getElementById("scenario-result");
   const values = document.getElementById("scenario-values");
+  const lookup = data.salary_lookup;
+  const salaryRange = yen.format(lookup.minimum) + "〜" + yen.format(lookup.maximum) + "円";
   const currency = (value) => yen.format(value) + "円";
   let currentProperty;
+  partnerGross.min = lookup.minimum;
+  partnerGross.max = lookup.maximum;
+  document.getElementById("scenario-salary-range").textContent = "入力範囲 " + salaryRange;
 
   const profiles = new Map(data.P003.map((row) => [row.claimant_gross, row.claimant_standard]));
   claimantGross.replaceChildren(...Array.from(profiles, ([gross, standard]) =>
@@ -147,44 +171,67 @@ function mountScenarioExplorer(form, data) {
     if (currentProperty !== property.value) {
       const grades = new Set(cases.map((row) => row.partner_standard));
       partnerStandard.replaceChildren(...Array.from(grades, (grade) => new Option(currency(grade), grade)));
+      if (!currentProperty || partnerGross.valueAsNumber === data[currentProperty][0].gross_before) {
+        partnerGross.value = cases[0].gross_before;
+      }
       currentProperty = property.value;
     }
     claimant.hidden = !household;
     claimant.disabled = !household;
-    const comparison = cases.find((row) =>
-      row.partner_standard === Number(partnerStandard.value) &&
-      String(row.partner_care) === partnerCare.value &&
-      (!household || (row.claimant_gross === Number(claimantGross.value) &&
-        String(row.claimant_care) === claimantCare.value && String(row.spouse_claim) === claim.value)));
-
-    const drop = comparison.change < 0;
-    result.textContent = "配偶者給与 " + yen.format(comparison.gross_before) + " → " +
-      currency(comparison.gross_after) + "。部分手取り " + signed.format(comparison.change) + "円。";
+    const gross = partnerGross.valueAsNumber;
+    partnerGross.setAttribute("aria-invalid", String(!partnerGross.validity.valid));
+    values.replaceChildren();
+    if (!partnerGross.validity.valid) {
+      result.textContent = salaryRange + "の整数を入力してください。";
+      result.classList.remove("has-drop");
+      values.hidden = true;
+      return;
+    }
+    values.hidden = false;
+    const partnerTable = lookup.partner.find((row) => row.standard === Number(partnerStandard.value) &&
+      String(row.care) === partnerCare.value);
+    const claimantTable = household ? lookup.claimant.find((row) => row.gross === Number(claimantGross.value) &&
+      String(row.care) === claimantCare.value) : null;
+    const childTable = household ? claimantTable.children[child.value] : null;
+    const spouseAllowanceAt = (salary) => claim.value === "true" ? stepValue(lookup.spouse_steps, salary) : 0;
+    const netAt = (salary) => {
+      const partnerNet = salary - stepValue(partnerTable.burden_steps, salary);
+      return household ? partnerNet + childTable.partial[spouseAllowanceAt(salary)] : partnerNet;
+    };
+    const before = netAt(gross);
+    const after = netAt(gross + 1);
+    const change = after - before;
+    const drop = change < 0;
+    result.textContent = "配偶者給与 " + yen.format(gross) + " → " +
+      currency(gross + 1) + "。部分手取り " + signed.format(change) + "円。";
     result.classList.toggle("has-drop", drop);
 
-    values.replaceChildren();
-    appendValue("部分手取りの前後", yen.format(comparison.before) + " → " + currency(comparison.after));
-    appendValue("配偶者が給与から支払う年間保険料", currency(comparison.partner_premium));
+    appendValue("部分手取りの前後", yen.format(before) + " → " + currency(after));
+    appendValue("配偶者が給与から支払う年間保険料", currency(partnerTable.premium));
     if (household) {
-      appendValue("本人が給与から支払う年間保険料", currency(comparison.claimant_premium));
-      appendValue("配偶者特別控除の前後",
-        yen.format(comparison.allowance_before) + " → " + currency(comparison.allowance_after));
+      appendValue("本人が給与から支払う年間保険料", currency(claimantTable.premium));
+      appendValue("配偶者控除・配偶者特別控除の前後",
+        yen.format(spouseAllowanceAt(gross)) + " → " + currency(spouseAllowanceAt(gross + 1)));
+      appendValue("子どもの所得税の扶養控除", currency(childTable.deduction));
     }
     if (drop) {
-      appendValue("元の水準に回復する配偶者給与", comparison.recovery_gross === null
+      const recovered = firstSalary(gross + 2, data.recovery_limit, (salary) => netAt(salary) >= before);
+      appendValue("元の水準に回復する配偶者給与", recovered === null
         ? "増収後 +" + currency(data.recovery_limit) + "までに未確認"
-        : currency(comparison.recovery_gross));
+        : currency(recovered));
     } else if (!household) {
-      appendValue("比較点から1,000円以内の最初の減少", comparison.nearby_drop_gross === null
+      const nearby = firstSalary(gross + 1, 1000, (salary) => netAt(salary) < netAt(salary - 1));
+      appendValue("比較点から1,000円以内の最初の減少", nearby === null
         ? "範囲内では減少なし"
-        : "配偶者給与 " + currency(comparison.nearby_drop_gross));
+        : "配偶者給与 " + currency(nearby));
     }
   }
 
   form.addEventListener("change", update);
+  partnerGross.addEventListener("input", update);
   form.addEventListener("submit", (event) => event.preventDefault());
   update();
-  for (const element of [form, result, values]) element.hidden = false;
+  for (const element of [form, result]) element.hidden = false;
 }
 
 const scenarioForm = document.getElementById("scenario-controls");

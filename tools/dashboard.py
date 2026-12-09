@@ -1,6 +1,7 @@
 """Render the public dashboard and README summary from checked-in findings."""
 import argparse
 import csv
+import hashlib
 import json
 import re
 from html import escape
@@ -174,13 +175,17 @@ def render_index(year, snapshot, rows, evidence, observatory, chart_data):
     template = Template((ROOT / "tools/dashboard/index.html").read_text())
     return template.substitute(
         repo=REPO, blob=BLOB, year_label=f"{year}年分（令和{year - 2018}年分）",
+        css_version=hashlib.sha256((ROOT / "docs/dashboard.css").read_bytes()).hexdigest()[:12],
+        js_version=hashlib.sha256((ROOT / "docs/dashboard.js").read_bytes()).hexdigest()[:12],
         snapshot=escape(snapshot), metrics="".join(metrics), scope=SCOPE,
         witness_nav="".join(f'<a href="#{anchor(row)}">{row["property_id"]} {QUANTITIES[row["quantity"]]}</a>'
                             for row in rows),
         witnesses="\n".join(map(render_witness, rows)), evidence="".join(map(render_evidence, evidence)),
         properties="\n".join(properties), drops="\n".join(drops),
         chart_data=json.dumps(chart_data, separators=(",", ":")),
-        scenario_data=json.dumps(scenarios, separators=(",", ":")),
+        scenario_data=json.dumps(
+            dict(scenarios, salary_lookup=load("findings/salary-lookup.json")), separators=(",", ":")
+        ),
     )
 
 

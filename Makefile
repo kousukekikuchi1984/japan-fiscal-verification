@@ -12,6 +12,8 @@ verify:
 	python3 tools/observatory.py
 	lake env lean --run Scenarios.lean > findings/scenarios.tmp
 	mv findings/scenarios.tmp findings/scenarios.json
+	lake env lean --run Scenarios.lean --salary-lookup > findings/salary-lookup.tmp
+	mv findings/salary-lookup.tmp findings/salary-lookup.json
 model-check:
 	lake build Veil
 	python3 tools/temporal.py

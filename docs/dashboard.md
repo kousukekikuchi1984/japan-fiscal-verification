@@ -25,7 +25,7 @@
 
 部分手取りの減少 **1,999円**。回復する給与は **1,692,000円**。
 
-[Fiscal.spouseStep](https://github.com/kousukekikuchi1984/japan-fiscal-verification/blob/main/Fiscal.lean#L90) · [反例JSON](../findings/static.json) · [出典台帳](../sources/catalog.json)
+[Fiscal.spouseStep](https://github.com/kousukekikuchi1984/japan-fiscal-verification/blob/main/Fiscal.lean#L112) · [反例JSON](../findings/static.json) · [出典台帳](../sources/catalog.json)
 
 <details>
 <summary>前提条件と出典</summary>
@@ -51,7 +51,7 @@
 
 部分手取りの減少 **49円**。回復する給与は **2,069,886円**。
 
-[Fiscal.individualStep](https://github.com/kousukekikuchi1984/japan-fiscal-verification/blob/main/Fiscal.lean#L106) · [反例JSON](../findings/static.json) · [出典台帳](../sources/catalog.json)
+[Fiscal.individualStep](https://github.com/kousukekikuchi1984/japan-fiscal-verification/blob/main/Fiscal.lean#L128) · [反例JSON](../findings/static.json) · [出典台帳](../sources/catalog.json)
 
 <details>
 <summary>前提条件と出典</summary>

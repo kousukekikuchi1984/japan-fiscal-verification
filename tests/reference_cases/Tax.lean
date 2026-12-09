@@ -34,3 +34,15 @@ example : householdPartialAt 2400000 1690001 (annualPaid 200000) (annualPaid 142
     householdPartialAt 2400000 1690000 (annualPaid 200000) (annualPaid 142000) true = 1 := by decide
 example : householdPartialAt 6000000 1690001 (annualPaid 500000) (annualPaid 142000) false -
     householdPartialAt 6000000 1690000 (annualPaid 500000) (annualPaid 142000) false = 1 := by decide
+
+-- Income Tax Act Art. 2, 84, 85, one resident dependent child without income.
+example : [ChildCase.none, .under16, .age16to18, .age19to22].map childAllowance =
+    [0, 0, 380000, 630000] := by decide
+
+example : householdPartialWithChild 6000000 1690001 (annualPaid 500000) (annualPaid 142000) true
+    .age16to18 -
+    householdPartialWithChild 6000000 1690000 (annualPaid 500000) (annualPaid 142000) true
+    .age16to18 = -999 := by decide
+
+example : householdPartialWithChild 6000000 1690000 (annualPaid 500000) (annualPaid 142000) true
+    .under16 = householdPartial 1690000 (annualPaid 500000) (annualPaid 142000) := by decide

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="令和8年分の日本の税・社会保険制度の形式検証結果と根拠">
   <title>制度検証ダッシュボード | Japan Fiscal Verification</title>
-  <link rel="stylesheet" href="dashboard.css">
-  <script src="dashboard.js" defer></script>
+  <link rel="stylesheet" href="dashboard.css?v=$css_version">
+  <script src="dashboard.js?v=$js_version" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -26,12 +26,12 @@
       <div class="metrics">$metrics</div>
     </section>
 
-    <p class="scope"><strong>適用範囲</strong> $scope <a href="$repo#結果の読み方">モデルの前提 ↗</a></p>
+    <p class="scope"><strong>掲載した反例の前提</strong> $scope <a href="$repo#結果の読み方">モデルの前提 ↗</a></p>
 
     <section class="section" id="scenarios" aria-labelledby="scenario-title">
-      <div class="section-heading"><h2 id="scenario-title">前提を変えて比較</h2><a href="$blob/findings/scenarios.json">Leanの計算結果 ↗</a></div>
+      <div class="section-heading"><h2 id="scenario-title">前提を変えて比較</h2><a href="$blob/findings/salary-lookup.json">Leanの計算表 ↗</a></div>
       <div class="witness scenario-panel">
-        <p class="body-copy">令和8年分、協会けんぽ東京支部の給与所得モデル。双方が加入し、選んだ標準報酬月額と介護保険の適用は期間中一定と仮定します。賞与、住民税、復興特別所得税、給付、最終納付額の丸めは対象外です。</p>
+        <p class="body-copy">令和8年分、協会けんぽ東京支部の給与所得モデル。加入・標準報酬月額・介護保険の区分は期間中一定です。子どもを選ぶ場合は、国内居住・同一生計・所得なしの1人を本人が扶養すると仮定します。児童手当などの給付、住民税、復興特別所得税、賞与、最終納付額の丸めは対象外です。</p>
         <form id="scenario-controls" aria-label="比較条件" hidden>
           <fieldset class="scenario-fields">
             <legend>比較する境界と配偶者の前提</legend>
@@ -40,6 +40,10 @@
                 <option value="P003">P003 世帯の部分手取り</option>
                 <option value="P001">P001 配偶者個人の部分手取り</option>
               </select>
+            </label>
+            <label>配偶者の年収（円）
+              <input type="number" name="partnerGross" inputmode="numeric" step="1" required aria-describedby="scenario-salary-range">
+              <span class="salary-range" id="scenario-salary-range"></span>
             </label>
             <label>配偶者の標準報酬月額<select name="partnerStandard"></select></label>
             <label>配偶者の介護保険
@@ -58,16 +62,25 @@
                 <option value="true">第2号の対象（40〜64歳）</option>
               </select>
             </label>
-            <label>本人の配偶者特別控除
+            <label>本人の配偶者控除・配偶者特別控除
               <select name="claim">
                 <option value="true">申告する</option>
                 <option value="false">申告しない</option>
+              </select>
+            </label>
+            <label>子ども（年末時点）
+              <select name="child">
+                <option value="none">子どもなし</option>
+                <option value="under16">16歳未満の子ども1人</option>
+                <option value="age16to18">16〜18歳の子ども1人</option>
+                <option value="age19to22">19〜22歳の子ども1人</option>
               </select>
             </label>
           </fieldset>
         </form>
         <p class="body-copy scenario-result" id="scenario-result" aria-live="polite" hidden></p>
         <dl class="scenario-values" id="scenario-values" hidden></dl>
+        <p class="links"><a href="https://laws.e-gov.go.jp/law/340AC0000000033">所得税法 第2条・第84条・第85条 ↗</a></p>
         <noscript><p class="body-copy">比較条件を切り替えるにはJavaScriptを有効にしてください。</p></noscript>
       </div>
     </section>

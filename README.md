@@ -12,8 +12,8 @@
 
 | 主張 | 検証結果 | 根拠 |
 |---|---|---|
-| [P001 配偶者個人の単調性](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#p001) | 給与 2,069,836 → 2,069,837円、部分手取り −49円 | [Lean反例](https://github.com/kousukekikuchi1984/japan-fiscal-verification/blob/main/Fiscal.lean#L106) · [JSON](findings/static.json) |
-| [P003 世帯の単調性](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#p003) | 給与 1,690,000 → 1,690,001円、部分手取り −1,999円 | [Lean反例](https://github.com/kousukekikuchi1984/japan-fiscal-verification/blob/main/Fiscal.lean#L90) · [JSON](findings/static.json) |
+| [P001 配偶者個人の単調性](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#p001) | 給与 2,069,836 → 2,069,837円、部分手取り −49円 | [Lean反例](https://github.com/kousukekikuchi1984/japan-fiscal-verification/blob/main/Fiscal.lean#L128) · [JSON](findings/static.json) |
+| [P003 世帯の単調性](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#p003) | 給与 1,690,000 → 1,690,001円、部分手取り −1,999円 | [Lean反例](https://github.com/kousukekikuchi1984/japan-fiscal-verification/blob/main/Fiscal.lean#L112) · [JSON](findings/static.json) |
 | [同じ千円区分内で算出所得税額が等しい](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#tax-rounding) | Leanで証明済み | [検証JSON](findings/proof.json) |
 | [標準報酬の随時改定は7月に反映](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#t001) | Veilで到達8状態を探索、違反0件 | [検証JSON](findings/temporal.json) |
 | [加入対象の雇用と被扶養者認定の排他性](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#t002) | Veilで到達3状態を探索、違反0件 | [検証JSON](findings/temporal.json) |
@@ -42,11 +42,13 @@ Lean 4.35.0、Veilはlakefile.toml記載のコミット、推移依存はlake-ma
 
 ## 前提の比較
 
-[前提を変えて比較](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#scenarios)では、既存の反例と同じ給与の前後を、別の前提で再計算した結果を見られる。世帯では控除を申告する側の給与と対応する標準報酬月額、双方の介護保険第2号区分、配偶者特別控除を申告するかを切り替えられる。配偶者の標準報酬月額は独立に選べる。個人では配偶者の等級と介護保険区分を比較する。
+[前提を変えて比較](https://kousukekikuchi1984.github.io/japan-fiscal-verification/#scenarios)では、配偶者の年収を130万円から230万円の範囲で1円単位で入力し、1円増収したときの部分手取りと減少時の回復点を調べられる。本人の給与と報酬等級、配偶者の報酬等級、双方の介護保険第2号区分、本人が配偶者控除・配偶者特別控除を申告するかを選べる。
 
-令和8年分と協会けんぽ東京支部を固定し、同じ年の給与天引きに適用した令和7・8年度の料額表を使う。選んだ等級・加入・介護保険区分は期間を通じて一定とし、資格取得・喪失や年齢到達に伴う月中の変化は扱わない。本人の給与と等級の組み合わせは3件、配偶者の等級は境界ごとに3件に限定する。
+世帯では子どもなし、または国内居住・同一生計・所得なしの子ども1人を選べる。12月31日時点の年齢区分は16歳未満、16〜18歳、19〜22歳。本人が扶養控除を申告すると仮定する。所得税の控除額は順に0円、38万円、63万円。児童手当などの給付は対象外。[所得税法第2条・第84条・第85条](https://laws.e-gov.go.jp/law/340AC0000000033) · [時点版の条文索引](ir/articles.json)
 
-`make verify` が [Scenarios.lean](Scenarios.lean) を実行し、[比較結果JSON](findings/scenarios.json) を作る。`make dashboard` で比較結果を操作版に反映する。個人の追加探索は元の比較点より後ろ1,000円分、元の水準への回復探索は段差直後から4,100円分。既存の証明済み反例と、前提を変えて計算した結果はそれぞれの前提に対応する。
+令和8年分と協会けんぽ東京支部を固定し、給与天引きに適用した令和7・8年度の料額表を使う。選んだ等級・加入・介護保険区分は期間を通じて一定。本人の給与と等級の組み合わせは3件、配偶者の等級は評価対象ごとに3件。加入や等級が年収に連動して変わるケースは対象外。
+
+`make verify` が [Scenarios.lean](Scenarios.lean) を実行し、[固定条件の比較結果](findings/scenarios.json) と [年収を入力するための計算表](findings/salary-lookup.json) を生成する。後者はLeanで1円ずつ評価し、値が変わる点を保存する。ブラウザーで参照して任意の入力値に対応する。個人の追加探索は入力した年収から1,000円分、元の水準への回復探索は段差直後から4,100円分。`make dashboard` で両方の結果を操作版に反映する。
 
 ## 結果の読み方
 
