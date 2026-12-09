@@ -253,7 +253,7 @@ def render_markdown(year, snapshot, rows, evidence, observatory):
                             for path in row["source_references"]),
             "", "</details>", "",
         ])
-    parts.extend(["## Properties", "", "### 検証命題の状態", "",
+    parts.extend(["## 検証一覧", "",
                   "| 命題 | 対象 | 状態 |", "|---|---|---|"])
     for prop in load("ir/properties.json"):
         property_id = prop["id"]
