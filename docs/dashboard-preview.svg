@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="324" viewBox="0 0 930 324" role="img" aria-labelledby="title desc">
+  <title id="title">2026年分の制度検証 · 部分手取りの段差</title>
+  <desc id="desc">各図は境界直前の部分手取りをゼロとし、1円の増収時の落差と、その後の変化を別々の尺度で示す。</desc>
+  <rect width="930" height="324" rx="14" fill="#f4f6f4"/>
+  <g font-family="Inter, Noto Sans CJK JP, system-ui, sans-serif" fill="#172827">
+    <text x="26" y="45" font-size="24" font-weight="750">2026年分 · 給与を1円増やしたときの部分手取り</text>
+    <g transform="translate(26,73)">
+    <rect width="420" height="213" rx="10" fill="#fff" stroke="#d8e2de"/>
+    <text x="20" y="32" font-size="16" font-weight="700">P003 · 夫婦世帯</text>
+    <text x="20" y="60" font-size="23" font-weight="750" fill="#9f4230">−1,999円</text>
+    <line x1="20" x2="400" y1="89.10" y2="89.10" stroke="#728e87" stroke-dasharray="4 4"/>
+    <polyline points="20.00,89.18 20.36,89.10 20.54,171.00 400.00,85.00" stroke="#0a6157" fill="none" stroke-width="2.3"/>
+    <line x1="20.36" x2="20.54" y1="89.10" y2="171.00" stroke="#9f4230" stroke-width="3"/>
+    <text x="20" y="195" font-size="14" fill="#4c6260">配偶者給与 1,690,000 → 1,690,001円</text>
+  </g>
+  <g transform="translate(485,73)">
+    <rect width="420" height="213" rx="10" fill="#fff" stroke="#d8e2de"/>
+    <text x="20" y="32" font-size="16" font-weight="700">P001 · 配偶者個人</text>
+    <text x="20" y="60" font-size="23" font-weight="750" fill="#9f4230">−49円</text>
+    <line x1="20" x2="400" y1="97.07" y2="97.07" stroke="#728e87" stroke-dasharray="4 4"/>
+    <polyline points="20.00,98.58 26.44,97.07 32.88,171.00 400.00,85.00" stroke="#0a6157" fill="none" stroke-width="2.3"/>
+    <line x1="26.44" x2="32.88" y1="97.07" y2="171.00" stroke="#9f4230" stroke-width="3"/>
+    <text x="20" y="195" font-size="14" fill="#4c6260">配偶者給与 2,069,836 → 2,069,837円</text>
+  </g>
+    <text x="26" y="308" font-size="13" fill="#4c6260">破線は境界直前の部分手取り。左右の縦軸の尺度は異なります。</text>
+  </g>
+</svg>

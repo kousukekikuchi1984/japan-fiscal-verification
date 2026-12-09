@@ -1,4 +1,4 @@
-.PHONY: verify model-check report
+.PHONY: verify model-check report dashboard
 verify:
 	python3 tools/sources.py
 	python3 tools/rules.py | cmp - ir/articles.json
@@ -15,3 +15,6 @@ model-check:
 	python3 tools/temporal.py
 report: verify
 	cat findings/report.md
+
+dashboard:
+	python3 tools/dashboard.py

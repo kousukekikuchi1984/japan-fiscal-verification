@@ -8,4 +8,5 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y elan clang lld libc++-dev libc++abi-dev python3-jsonschema
       - run: make verify model-check
       - run: /usr/bin/python3 tools/validate.py
+      - run: python3 tools/dashboard.py --check
       - run: git diff --exit-code -- findings ir lake-manifest.json

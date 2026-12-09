@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="令和8年分の日本の税・社会保険制度の形式検証結果と根拠">
+  <title>制度検証ダッシュボード | Japan Fiscal Verification</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">∑</span> Japan Fiscal Verification</a>
+      <nav aria-label="ページ内メニュー">
+        <a href="#witness-title">反例</a><a href="#properties">検証一覧</a><a href="#evidence">証明・探索</a>
+      </nav>
+      <a class="repo" href="$repo">GitHub ↗</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <p class="edition">$year_label <span aria-hidden="true">/</span> 法令参照日 <time datetime="$snapshot">$snapshot</time></p>
+      <h1 id="title">制度検証ダッシュボード</h1>
+      <p class="lead">給与を1円増やしたとき、個人・世帯の部分手取りがどう変わるか。反例から証明、前提、一次資料をたどれます。</p>
+      <div class="metrics">$metrics</div>
+    </section>
+
+    <p class="scope"><strong>適用範囲</strong> $scope <a href="$repo#結果の読み方">モデルの前提 ↗</a></p>
+
+    <section aria-labelledby="witness-title">
+      <div class="section-heading">
+        <h2 id="witness-title">給与境界の反例</h2>
+        <div class="section-links">$witness_nav</div>
+      </div>
+      $witnesses
+    </section>
+
+    <section class="section" id="properties" aria-labelledby="properties-title">
+      <div class="section-heading"><h2 id="properties-title">検証命題の状態</h2><a href="$blob/ir/properties.json">命題定義 ↗</a></div>
+      <div class="table-card"><table class="properties">
+        <thead><tr><th scope="col">命題</th><th scope="col">対象</th><th scope="col">状態</th></tr></thead>
+        <tbody>$properties</tbody>
+      </table></div>
+    </section>
+
+    <section class="section" id="p002" aria-labelledby="measurement-title">
+      <div class="section-heading"><h2 id="measurement-title">限界負担と段差</h2><a href="$blob/findings/curve.csv">観測CSV ↗</a></div>
+      <p class="body-copy" id="p004">給与増分1円ごとに負担増を計算し、部分手取りが下がった点を表示します。同じ探索区間内の隣接点のみを比較しています。</p>
+      <div class="table-card"><table class="drops">
+        <thead><tr><th scope="col">配偶者給与</th><th scope="col">評価対象</th><th scope="col">減少額</th><th scope="col">負担増 ÷ 1円</th></tr></thead>
+        <tbody>$drops</tbody>
+      </table></div>
+    </section>
+
+    <section class="section" id="evidence" aria-labelledby="evidence-title">
+      <div class="section-heading"><h2 id="evidence-title">Leanの証明とVeilの有限探索</h2></div>
+      <div class="evidence-grid">$evidence</div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>制度解釈はレビュー待ち</span>
+    <div><a href="$blob/docs/methodology.md">判定方法 ↗</a><a href="$blob/sources/catalog.json">出典台帳 ↗</a><a href="$repo">README ↗</a></div>
+  </footer>
+  <script type="application/json" id="chart-data">$chart_data</script>
+</body>
+</html>

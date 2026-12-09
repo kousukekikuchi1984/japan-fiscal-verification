@@ -1,0 +1,35 @@
+<article class="witness" id="$id">
+  <div class="card-heading"><span class="property-id">$property</span><h3>$title</h3>$badge</div>
+  <p class="body-copy">$cause</p>
+  <div class="witness-grid">
+    <div>
+      <figure class="chart" data-chart="$id" hidden>
+        <div class="chart-controls" role="group" aria-label="表示範囲">
+          <button type="button" data-range="detail" aria-pressed="true">境界と回復</button>
+          <button type="button" data-range="full" aria-pressed="false">観測区間全体</button>
+        </div>
+        <p class="chart-axis">部分手取りの変化（円）</p>
+        <svg class="chart-svg" role="img" aria-label="$title。$drop 円の減少を示す折れ線"></svg>
+        <figcaption class="chart-key">横軸は境界直前からの給与増分（円）。<span>赤線</span>は1円増加時の段差。破線は境界直前の部分手取り。</figcaption>
+        <label class="slider-label" for="$slider_id">給与水準を選択</label>
+        <input class="chart-slider" id="$slider_id" type="range" min="0" step="1">
+        <output class="chart-readout" for="$slider_id" aria-live="polite"></output>
+        <div class="chart-controls">
+          <button type="button" data-boundary>段差直後</button>
+          $recovery_button
+        </div>
+      </figure>
+      <noscript><img class="chart-fallback" src="dashboard-preview.svg" alt="P001とP003の部分手取りの段差"></noscript>
+    </div>
+    <div class="facts">
+      <dl>
+        <div><dt>部分手取りの減少</dt><dd class="decrease">−$drop 円</dd></div>
+        <div><dt>配偶者の年間給与</dt><dd>$gross_before → $gross_after 円</dd></div>
+        <div><dt>境界前 → 通過直後の部分手取り</dt><dd>$partial_before → $partial_after 円</dd></div>
+        <div><dt>直前の水準を回復する給与</dt><dd>$recovery</dd></div>
+      </dl>
+      <div class="links"><a href="$model_link">$artifact ↗</a><a href="$blob/findings/static.json">反例JSON ↗</a></div>
+      <details><summary>前提条件と出典</summary>$assumptions<div class="links">$sources</div></details>
+    </div>
+  </div>
+</article>
