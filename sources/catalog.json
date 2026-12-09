@@ -1,0 +1,86 @@
+[
+  {
+    "file": "1191.html",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1191.htm",
+    "sha256": "0725ae1600feec4098f6dcd8588d4b224c7699181f7192cd8467e3205e8d38fe",
+    "captured_utc": "2026-12-09T07:07:22.596535+00:00"
+  },
+  {
+    "file": "1195.html",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1195.htm",
+    "sha256": "ee1364c58db7f9e45d1f7adebd58b2c6dfe5c701b39b96d9567176c5649b3414",
+    "captured_utc": "2026-12-09T07:07:23.064159+00:00"
+  },
+  {
+    "file": "1199.html",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm",
+    "sha256": "140b1193b880c852fbb2cdd8414149b8cdaeb7924361c7cae648a2e010c82741",
+    "captured_utc": "2026-12-09T07:07:21.947362+00:00"
+  },
+  {
+    "file": "1410.html",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm",
+    "sha256": "df763b0259059e8810ffe27385cf2a326b0bee008b7a62f2a67b66b9500d9a41",
+    "captured_utc": "2026-12-09T07:07:21.556069+00:00"
+  },
+  {
+    "file": "2260.html",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm",
+    "sha256": "eefcf231ae9e5393dc6c975dcd79a0c482d9ddb0938df09f8eebba017c84a225",
+    "captured_utc": "2026-12-09T07:06:13.425785+00:00"
+  },
+  {
+    "file": "income-tax.json.gz",
+    "url": "https://laws.e-gov.go.jp/api/2/law_data/340AC0000000033?asof=2026-12-09",
+    "sha256": "bd8d39920b3e3965ba9d75e77ae3fe1914f68416183a0ea44f6d4f1b7d99e6e8",
+    "captured_utc": "2026-12-09T07:06:28.769148+00:00"
+  },
+  {
+    "file": "pay.html",
+    "url": "https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-02.html",
+    "sha256": "168f7d46324f9f938900a7777f90a7aee9f95a4ce637e7cf8dec93ee1a1e9ec5",
+    "captured_utc": "2026-12-09T07:07:25.236974+00:00"
+  },
+  {
+    "file": "short.html",
+    "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/jigyosho/tanjikan.html",
+    "sha256": "b1bb93ab11b6d4e930831e2617358e22e5bbfcd49dc6637a51697948ec2c0e11",
+    "captured_utc": "2026-12-09T07:07:24.047200+00:00"
+  },
+  {
+    "file": "tokyo.pdf",
+    "url": "https://www.kyoukaikenpo.or.jp/assets/R8_13tokyo.pdf",
+    "sha256": "1c5abc10951aeb941267ce128cf802253498a52042ff35629a65f3cc7012328a",
+    "captured_utc": "2026-12-09T07:10:04.012752+00:00"
+  },
+  {
+    "file": "211AC0000000070.json.gz",
+    "url": "https://laws.e-gov.go.jp/api/2/law_data/211AC0000000070?asof=2026-12-09",
+    "sha256": "cf30a71b955ff7ce95f73c3f20c0fd1c5458ebcf3cf9825be3f4ab4b4ac42585",
+    "captured_utc": "2026-12-09T07:10:58.223655+00:00"
+  },
+  {
+    "file": "329AC0000000115.json.gz",
+    "url": "https://laws.e-gov.go.jp/api/2/law_data/329AC0000000115?asof=2026-12-09",
+    "sha256": "44d0303b83c8766ae96bc67a4129e87166922f64448daebf06f6c053757329e3",
+    "captured_utc": "2026-12-09T07:10:59.291633+00:00"
+  },
+  {
+    "file": "332AC0000000026.json.gz",
+    "url": "https://laws.e-gov.go.jp/api/2/law_data/332AC0000000026?asof=2026-12-09",
+    "sha256": "d846d94a597f80bb4e362e640257133076450db6ed6e09ada135e65376660218",
+    "captured_utc": "2026-12-09T07:11:00.695605+00:00"
+  },
+  {
+    "file": "337AC0000000066.json.gz",
+    "url": "https://laws.e-gov.go.jp/api/2/law_data/337AC0000000066?asof=2026-12-09",
+    "sha256": "6f8b43e168652d228066cda3389a3bf6823900a9268e6bf97297cb6b25189dee",
+    "captured_utc": "2026-12-09T07:11:01.479589+00:00"
+  },
+  {
+    "file": "tokyo-r7.pdf",
+    "url": "https://www.kyoukaikenpo.or.jp/assets/13tokyo_7.pdf",
+    "sha256": "87adc751f08e40af4c86f07a01da3e2c5b490c5efb8e4f2be4e7dbe6f098afb4",
+    "captured_utc": "2026-12-09T07:11:24.123138+00:00"
+  }
+]

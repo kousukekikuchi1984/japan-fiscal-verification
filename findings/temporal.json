@@ -1,0 +1,34 @@
+[
+  {
+    "property_id": "T001",
+    "status": "BOUNDED_PASS",
+    "engine": "Veil",
+    "artifact": "models/veil/Revision.lean",
+    "legal_snapshot": "2026-12-09",
+    "assumptions": [
+      "4月に固定給変動、随時改定の全要件成立、期間中は在職継続"
+    ],
+    "search_bounds": "April through July, one transition per month, no depth cutoff",
+    "states": 8,
+    "source_references": [
+      "sources/pay.html",
+      "ir/articles.json"
+    ]
+  },
+  {
+    "property_id": "T002",
+    "status": "BOUNDED_PASS",
+    "engine": "Veil",
+    "artifact": "models/veil/Revision.lean",
+    "legal_snapshot": "2026-12-09",
+    "assumptions": [
+      "適用雇用への就職時に扶養離脱。扶養認定は外部審査済みのイベント"
+    ],
+    "search_bounds": "Event steps, two Boolean flags, no depth cutoff",
+    "states": 3,
+    "source_references": [
+      "sources/short.html",
+      "ir/articles.json"
+    ]
+  }
+]

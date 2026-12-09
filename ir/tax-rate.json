@@ -1,0 +1,24 @@
+{
+  "rule_id": "JP-IT-89-2026",
+  "law_id": "340AC0000000033",
+  "law_revision_id": "340AC0000000033_20261201_508AC0000000012",
+  "article": "89",
+  "paragraph": "1",
+  "snapshot": "2026-12-09",
+  "income_year": 2026,
+  "guidance": "sources/2260.html",
+  "interpretation": "居住者の総合課税。課税標準の千円未満切捨て後、国税庁速算表で算出税額を求める。",
+  "unresolved": [],
+  "review_status": "pending",
+  "unit": "JPY",
+  "round_down_to": 1000,
+  "brackets": [
+    {"from": 0, "percent": 5, "offset": 0},
+    {"from": 1950000, "percent": 10, "offset": 97500},
+    {"from": 3300000, "percent": 20, "offset": 427500},
+    {"from": 6950000, "percent": 23, "offset": 636000},
+    {"from": 9000000, "percent": 33, "offset": 1536000},
+    {"from": 18000000, "percent": 40, "offset": 2796000},
+    {"from": 40000000, "percent": 45, "offset": 4796000}
+  ]
+}

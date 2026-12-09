@@ -1,0 +1,106 @@
+[
+  {
+    "property_id": "P001",
+    "status": "REFUTED",
+    "classification": "policy_property_violation",
+    "finding_id": "JP-2026-P001-01",
+    "cause": "課税標準の千円未満切捨て",
+    "model_files": [
+      "Fiscal.lean",
+      "Fiscal/Rate.lean",
+      "ir/tax-rate.json",
+      "lean-toolchain"
+    ],
+    "quantity": "individual_partial",
+    "legal_snapshot": "2026-12-09",
+    "income_year": 2026,
+    "jurisdiction": "JP",
+    "model_sha256": "6a5d8a609d8a41f1e16595c23276fcabdde91624480d45b7e2e4ddff45b78c06",
+    "artifact": "Fiscal.individualStep",
+    "engine": "Lean",
+    "review_status": "pending",
+    "source_references": [
+      "ir/articles.json",
+      "sources/catalog.json",
+      "sources/1410.html",
+      "sources/1199.html",
+      "sources/2260.html",
+      "sources/tokyo.pdf",
+      "sources/tokyo-r7.pdf"
+    ],
+    "assumptions": [
+      "給与所得のみ、夫婦35歳、本人給与600万円、他の税額控除なし",
+      "協会けんぽ東京、翌月給与控除。本人標準報酬50万円、配偶者は探索区間ごとに14.2万円または17万円。雇用保険等の控除は対象外",
+      "算出所得税段階。復興特別所得税、住民税、給付、最終納付額の丸めを除く"
+    ],
+    "before": {
+      "gross": 2069836,
+      "partial": 1780999
+    },
+    "after": {
+      "gross": 2069837,
+      "partial": 1780950
+    },
+    "delta_gross": 1,
+    "drop": 49,
+    "marginal_burden": {
+      "numerator": 50,
+      "denominator": 1
+    },
+    "recovery_gross": 2069886,
+    "additional_from_after": 49
+  },
+  {
+    "property_id": "P003",
+    "status": "REFUTED",
+    "classification": "policy_property_violation",
+    "finding_id": "JP-2026-P003-01",
+    "cause": "配偶者特別控除が38万円から36万円へ減少",
+    "model_files": [
+      "Fiscal.lean",
+      "Fiscal/Rate.lean",
+      "ir/tax-rate.json",
+      "lean-toolchain"
+    ],
+    "quantity": "household_partial",
+    "legal_snapshot": "2026-12-09",
+    "income_year": 2026,
+    "jurisdiction": "JP",
+    "model_sha256": "6a5d8a609d8a41f1e16595c23276fcabdde91624480d45b7e2e4ddff45b78c06",
+    "artifact": "Fiscal.spouseStep",
+    "engine": "Lean",
+    "review_status": "pending",
+    "source_references": [
+      "ir/articles.json",
+      "sources/catalog.json",
+      "sources/1410.html",
+      "sources/1199.html",
+      "sources/2260.html",
+      "sources/tokyo.pdf",
+      "sources/tokyo-r7.pdf",
+      "sources/1191.html",
+      "sources/1195.html"
+    ],
+    "assumptions": [
+      "給与所得のみ、夫婦35歳、本人給与600万円、他の税額控除なし",
+      "協会けんぽ東京、翌月給与控除。本人標準報酬50万円、配偶者は探索区間ごとに14.2万円または17万円。雇用保険等の控除は対象外",
+      "算出所得税段階。復興特別所得税、住民税、給付、最終納付額の丸めを除く"
+    ],
+    "before": {
+      "gross": 1690000,
+      "partial": 6487685
+    },
+    "after": {
+      "gross": 1690001,
+      "partial": 6485686
+    },
+    "delta_gross": 1,
+    "drop": 1999,
+    "marginal_burden": {
+      "numerator": 2000,
+      "denominator": 1
+    },
+    "recovery_gross": 1692000,
+    "additional_from_after": 1999
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "required":["model","snapshot","law","revision","article"],
+  "properties":{
+    "model":{"type":"string"},"snapshot":{"type":"string"},
+    "law":{"type":"object","required":["law_id","law_num","promulgation_date"]},
+    "revision":{"type":"object","required":["law_revision_id","amendment_enforcement_date"]},
+    "article":{"type":"object","required":["attr","children"],"properties":{"tag":{"const":"Article"}}}
+  }
+}

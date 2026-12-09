@@ -1,0 +1,11 @@
+name = "fiscal"
+version = "0.1.0"
+defaultTargets = ["Fiscal"]
+
+[[lean_lib]]
+name = "Fiscal"
+
+[[require]]
+name = "veil"
+git = "https://github.com/verse-lab/veil"
+rev = "b1128cc5e0df337443b268e3c78dd2aaabf2706e"

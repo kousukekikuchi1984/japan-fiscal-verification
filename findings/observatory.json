@@ -1,0 +1,94 @@
+{
+  "source_traceability": {
+    "population": "published static witnesses with linked snapshots",
+    "numerator": 2,
+    "denominator": 2
+  },
+  "properties": {
+    "P001": "REFUTED",
+    "P002": "measured",
+    "P003": "REFUTED",
+    "P004": "measured",
+    "P005": "UNKNOWN",
+    "P006": "UNKNOWN",
+    "P007": "UNKNOWN"
+  },
+  "coverage": {
+    "denominator": null,
+    "reason": "全対象条項の棚卸し未了"
+  },
+  "verified_model_theorems": [
+    "withinThousand",
+    "officialExample",
+    "individualStep",
+    "spouseStep"
+  ],
+  "observed_maximum_burden": {
+    "numerator": 3000,
+    "denominator": 1
+  },
+  "measured_points": 4206,
+  "drops": [
+    {
+      "quantity": "household_partial",
+      "gross": 1690001,
+      "drop": 1999,
+      "marginal_burden_numerator": 2000,
+      "delta_gross": 1
+    },
+    {
+      "quantity": "individual_partial",
+      "gross": 2069837,
+      "drop": 49,
+      "marginal_burden_numerator": 50,
+      "delta_gross": 1
+    },
+    {
+      "quantity": "household_partial",
+      "gross": 2069837,
+      "drop": 49,
+      "marginal_burden_numerator": 50,
+      "delta_gross": 1
+    },
+    {
+      "quantity": "household_partial",
+      "gross": 2070001,
+      "drop": 2999,
+      "marginal_burden_numerator": 3000,
+      "delta_gross": 1
+    },
+    {
+      "quantity": "individual_partial",
+      "gross": 2070837,
+      "drop": 49,
+      "marginal_burden_numerator": 50,
+      "delta_gross": 1
+    },
+    {
+      "quantity": "household_partial",
+      "gross": 2070837,
+      "drop": 49,
+      "marginal_burden_numerator": 50,
+      "delta_gross": 1
+    },
+    {
+      "quantity": "individual_partial",
+      "gross": 2071837,
+      "drop": 49,
+      "marginal_burden_numerator": 50,
+      "delta_gross": 1
+    },
+    {
+      "quantity": "household_partial",
+      "gross": 2071837,
+      "drop": 49,
+      "marginal_burden_numerator": 50,
+      "delta_gross": 1
+    }
+  ],
+  "unresolved": [
+    "被扶養者認定の収入見込みと加入日の個別判断",
+    "経過措置と自治体差"
+  ],
+  "regression_comparison": null
+}

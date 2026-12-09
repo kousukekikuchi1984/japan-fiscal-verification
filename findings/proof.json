@@ -1,0 +1,17 @@
+{
+  "property_id": "TAX-ROUNDING",
+  "status": "PROVEN",
+  "engine": "Lean",
+  "artifact": "Fiscal.withinThousand",
+  "legal_snapshot": "2026-12-09",
+  "assumptions": [
+    "非負整数の二つの課税標準の千円未満切捨て結果が等しい"
+  ],
+  "statement": "算出所得税額が等しい",
+  "source_references": [
+    "ir/tax-rate.json"
+  ],
+  "model_sha256": "6a5d8a609d8a41f1e16595c23276fcabdde91624480d45b7e2e4ddff45b78c06",
+  "axioms": [],
+  "review_status": "pending"
+}
